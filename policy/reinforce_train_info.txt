@@ -1,0 +1,300 @@
+Episode: 1000
+Loss: 186.6893
+Win rate: 28.5%
+Crashes: 101/200
+Time: 20.67 seconds
+---------------------------
+Episode: 2000
+Loss: 121.4416
+Win rate: 50.0%
+Crashes: 27/200
+Time: 31.52 seconds
+---------------------------
+Episode: 3000
+Loss: -191.2067
+Win rate: 54.5%
+Crashes: 8/200
+Time: 40.67 seconds
+---------------------------
+Episode: 4000
+Loss: 312.9481
+Win rate: 76.0%
+Crashes: 1/200
+Time: 48.63 seconds
+---------------------------
+Episode: 5000
+Loss: 51.4536
+Win rate: 76.0%
+Crashes: 23/200
+Time: 56.30 seconds
+---------------------------
+Episode: 6000
+Loss: 5.4160
+Win rate: 83.0%
+Crashes: 5/200
+Time: 64.51 seconds
+---------------------------
+Episode: 7000
+Loss: 153.5851
+Win rate: 61.0%
+Crashes: 0/200
+Time: 72.95 seconds
+---------------------------
+Episode: 8000
+Loss: 5.0253
+Win rate: 83.5%
+Crashes: 16/200
+Time: 97.56 seconds
+---------------------------
+Episode: 9000
+Loss: -167.3239
+Win rate: 80.0%
+Crashes: 14/200
+Time: 142.66 seconds
+---------------------------
+Episode: 10000
+Loss: 20.7549
+Win rate: 75.5%
+Crashes: 0/200
+Time: 181.96 seconds
+---------------------------
+Episode: 11000
+Loss: 451.0749
+Win rate: 82.5%
+Crashes: 2/200
+Time: 224.66 seconds
+---------------------------
+Episode: 12000
+Loss: 11.4211
+Win rate: 86.0%
+Crashes: 0/200
+Time: 267.83 seconds
+---------------------------
+Episode: 13000
+Loss: 173.7007
+Win rate: 85.0%
+Crashes: 0/200
+Time: 310.41 seconds
+---------------------------
+Episode: 14000
+Loss: 86.0245
+Win rate: 87.0%
+Crashes: 4/200
+Time: 348.12 seconds
+---------------------------
+Episode: 15000
+Loss: 5.8912
+Win rate: 73.0%
+Crashes: 0/200
+Time: 391.49 seconds
+---------------------------
+Episode: 16000
+Loss: 304.8691
+Win rate: 86.5%
+Crashes: 0/200
+Time: 433.48 seconds
+---------------------------
+Episode: 17000
+Loss: 186.1421
+Win rate: 80.5%
+Crashes: 0/200
+Time: 479.30 seconds
+---------------------------
+Episode: 18000
+Loss: 132.6148
+Win rate: 82.5%
+Crashes: 2/200
+Time: 517.92 seconds
+---------------------------
+Episode: 19000
+Loss: 246.2150
+Win rate: 87.5%
+Crashes: 0/200
+Time: 555.85 seconds
+---------------------------
+Episode: 20000
+Loss: 2.6417
+Win rate: 70.5%
+Crashes: 2/200
+Time: 597.89 seconds
+---------------------------
+Episode: 21000
+Loss: 6.5727
+Win rate: 83.0%
+Crashes: 0/200
+Time: 605.42 seconds
+---------------------------
+Episode: 22000
+Loss: 143.7332
+Win rate: 79.0%
+Crashes: 0/200
+Time: 612.75 seconds
+---------------------------
+Episode: 23000
+Loss: 0.6864
+Win rate: 87.0%
+Crashes: 0/200
+Time: 619.87 seconds
+---------------------------
+Episode: 24000
+Loss: 15.8544
+Win rate: 83.0%
+Crashes: 0/200
+Time: 627.69 seconds
+---------------------------
+Episode: 25000
+Loss: 4.0389
+Win rate: 78.5%
+Crashes: 2/200
+Time: 635.35 seconds
+---------------------------
+Episode: 26000
+Loss: 4.6381
+Win rate: 84.0%
+Crashes: 0/200
+Time: 644.54 seconds
+---------------------------
+Episode: 27000
+Loss: 3.7288
+Win rate: 84.0%
+Crashes: 0/200
+Time: 652.30 seconds
+---------------------------
+Episode: 28000
+Loss: 13.4176
+Win rate: 84.5%
+Crashes: 1/200
+Time: 659.59 seconds
+---------------------------
+Episode: 29000
+Loss: 4.1469
+Win rate: 80.5%
+Crashes: 0/200
+Time: 667.71 seconds
+---------------------------
+Episode: 30000
+Loss: 0.1265
+Win rate: 79.5%
+Crashes: 0/200
+Time: 676.26 seconds
+---------------------------
+Episode: 31000
+Loss: 278.6303
+Win rate: 79.0%
+Crashes: 0/200
+Time: 683.48 seconds
+---------------------------
+Episode: 32000
+Loss: 102.1256
+Win rate: 85.5%
+Crashes: 0/200
+Time: 691.05 seconds
+---------------------------
+Episode: 33000
+Loss: 0.2201
+Win rate: 84.5%
+Crashes: 0/200
+Time: 698.61 seconds
+---------------------------
+Episode: 34000
+Loss: 16.6268
+Win rate: 88.5%
+Crashes: 0/200
+Time: 705.50 seconds
+---------------------------
+Episode: 35000
+Loss: 4.1968
+Win rate: 88.5%
+Crashes: 0/200
+Time: 712.92 seconds
+---------------------------
+Episode: 36000
+Loss: -13.4100
+Win rate: 77.5%
+Crashes: 5/200
+Time: 720.77 seconds
+---------------------------
+Episode: 37000
+Loss: 121.2824
+Win rate: 86.5%
+Crashes: 2/200
+Time: 752.16 seconds
+---------------------------
+Episode: 38000
+Loss: 4.6035
+Win rate: 78.5%
+Crashes: 0/200
+Time: 775.60 seconds
+---------------------------
+Episode: 39000
+Loss: 133.0285
+Win rate: 86.5%
+Crashes: 0/200
+Time: 784.74 seconds
+---------------------------
+Episode: 40000
+Loss: 4.3870
+Win rate: 84.5%
+Crashes: 0/200
+Time: 792.80 seconds
+---------------------------
+Episode: 41000
+Loss: 0.0475
+Win rate: 87.0%
+Crashes: 1/200
+Time: 801.92 seconds
+---------------------------
+Episode: 42000
+Loss: 44.1694
+Win rate: 86.0%
+Crashes: 0/200
+Time: 809.53 seconds
+---------------------------
+Episode: 43000
+Loss: 128.4615
+Win rate: 82.5%
+Crashes: 4/200
+Time: 818.66 seconds
+---------------------------
+Episode: 44000
+Loss: 70.2076
+Win rate: 87.0%
+Crashes: 0/200
+Time: 827.30 seconds
+---------------------------
+Episode: 45000
+Loss: 174.7382
+Win rate: 85.5%
+Crashes: 1/200
+Time: 835.47 seconds
+---------------------------
+Episode: 46000
+Loss: 0.3171
+Win rate: 62.5%
+Crashes: 0/200
+Time: 843.28 seconds
+---------------------------
+Episode: 47000
+Loss: 6.8419
+Win rate: 84.0%
+Crashes: 0/200
+Time: 850.75 seconds
+---------------------------
+Episode: 48000
+Loss: 4.6963
+Win rate: 78.5%
+Crashes: 0/200
+Time: 860.67 seconds
+---------------------------
+Episode: 49000
+Loss: 12.2918
+Win rate: 89.0%
+Crashes: 0/200
+Time: 868.46 seconds
+---------------------------
+Episode: 50000
+Loss: 4.7359
+Win rate: 85.0%
+Crashes: 1/200
+Time: 876.32 seconds
+---------------------------

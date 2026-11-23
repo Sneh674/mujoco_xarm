@@ -12,8 +12,8 @@ import torch.nn as nn
 from train_dqn import qNN
 
 q_model = qNN()
-# q_model.load_state_dict(torch.load("q_model.pth", map_location="cpu", weights_only=True))
-q_model.load_state_dict(torch.load("q_model_use.pth", map_location="cpu", weights_only=True))
+q_model.load_state_dict(torch.load("q_model.pth", map_location="cpu", weights_only=True))
+# q_model.load_state_dict(torch.load("q_model_use.pth", map_location="cpu", weights_only=True))
 q_model.eval()
 
 # ---------------- settings ----------------
@@ -245,7 +245,8 @@ def get_state(x, y, gx, gy):
             blocked.append(0)
 
     return torch.tensor(
-        [x, y, x_diff, y_diff] + blocked,
+        # [x, y, x_diff, y_diff] + blocked,
+        [x_diff, y_diff] + blocked,
         dtype=torch.float32
     )
 
@@ -254,7 +255,7 @@ def make_path(start, goal):
     x, y = start
     gx, gy = goal
     path = [(x, y)]
-    for step in range(1 * (NX * NY)):
+    for step in range(2 * (NX + NY)):
         if x == gx and y == gy:
             break
         # action = np.argmax(allowed_scores(Q, x, y, gx, gy))

@@ -25,20 +25,22 @@ start_time = time.time()
 
 file_path = "train_info.txt"
 
-if not os.path.exists(file_path):
-    print("File doesn't exists, Creating file...")
-    open(file_path, "w").close()
+if os.path.exists(file_path):
+    os.remove(file_path)
+
+# print("File doesn't exists, Creating file...")
+open(file_path, "w").close()
 
 class qNN(nn.Module):
     def __init__(self):
         super(qNN,self).__init__()
-        self.fc1 = nn.Linear(8, 64)
+        self.fc1 = nn.Linear(6, 64)
         self.fc2 = nn.Linear(64, 64)
         self.fc3 = nn.Linear(64, 4)
         self.relu=nn.ReLU()
         self.bn1 = nn.LayerNorm(64)
         self.bn2 = nn.LayerNorm(64)
-        self.drop=nn.Dropout(0.1)
+        self.drop=nn.Dropout(0.15)
 
     def forward(self,x):
         x=self.relu(self.fc1(x))
@@ -135,7 +137,8 @@ if __name__ == "__main__":
                 blocked.append(0)
 
         return torch.tensor(
-            [x, y, x_diff, y_diff] + blocked,
+            # [x, y, x_diff, y_diff] + blocked,
+            [x_diff, y_diff] + blocked,
             dtype=torch.float32
         )
 
@@ -171,6 +174,7 @@ if __name__ == "__main__":
     try:
         # --- training ---
         total_loss=0
+        count=0
         for episode in range(1, EPISODES + 1):
             if episode % 50 == 0:
                 print("episode:",episode)
@@ -182,6 +186,7 @@ if __name__ == "__main__":
             # visited.append((x,y))
     
             for step in range(MAX_STEPS):
+                count=count+1
                 # x_diff=gx-x
                 # y_diff=gy-y
                 # state = torch.tensor([x, y, x_diff, y_diff], dtype=torch.float32, device=device)
@@ -207,9 +212,10 @@ if __name__ == "__main__":
                 elif crashed == True:
                     reward = -10
                     done = False
-                elif (new_x,new_y) in visited:
-                    reward = -5
-                    done = False
+                # removing visited reward as it contradicts markov's property (no past states should matter)
+                # elif (new_x,new_y) in visited:
+                #     reward = -5
+                #     done = False
                 else:
                     reward = -1
                     done = False
@@ -223,7 +229,7 @@ if __name__ == "__main__":
     
                 loss = criterion(predicted_q, target_q)
                 total_loss = total_loss + loss
-                avg_loss = total_loss/episode
+                avg_loss = total_loss/(count)
                 if episode % 1000 == 0:
                     print("###########################")
                     print(f"loss for episode {episode} = {loss}")
@@ -249,13 +255,13 @@ if __name__ == "__main__":
                 elapsed_time = time.time() - start_time
                 print(f"\tTime elapsed: {elapsed_time:.2f} seconds")
                 with open(file_path, "a") as f:
-                    f.write("################################")
-                    f.write(f"loss for episode {episode} = {loss}")
-                    f.write(f"average loss after episode {episode} = {avg_loss}")
-                    f.write(f"-------------------------------")
-                    f.write(f"episode {episode}: reaches the goal in {win_per:.0f}% of random tests")
-                    f.write(f"\tcrashed {num_crashed} out of {n_tests} tests")
-                    f.write(f"\tTime elapsed: {elapsed_time:.2f} seconds")
+                    f.write("################################\n")
+                    f.write(f"loss for episode {episode} = {loss}\n")
+                    f.write(f"average loss after episode {episode} = {avg_loss}\n")
+                    f.write(f"-------------------------------\n")
+                    f.write(f"episode {episode}: reaches the goal in {win_per:.0f}% of random tests\n")
+                    f.write(f"\tcrashed {num_crashed} out of {n_tests} tests\n")
+                    f.write(f"\tTime elapsed: {elapsed_time:.2f} seconds\n")
                     
             # print(f"episode {episode}: reaches the goal in {win_per:.0f}% of random tests")
             # print(f"\tcrashed {num_crashed} out of {n_tests} tests")

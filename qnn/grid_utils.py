@@ -15,6 +15,7 @@ from pathlib import Path
 
 # ---------------- settings ----------------
 MODEL_PATH = "rl_scene.xml"
+# MODEL_PATH = "scene.xml"
 CELL = 0.05        # wanted cell size in meters (5 cm)
 MARGIN = 0.01      # extra safety space around obstacles (m)
 # ------------------------------------------
