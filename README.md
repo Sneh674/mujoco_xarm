@@ -1,321 +1,304 @@
-# xArm6 in MuJoCo: Grid Path Following with a Downward-Facing Tool
+# xArm6 MuJoCo Grid-Navigation and Reinforcement-Learning Project
 
-A simulation of the UFactory **xArm6** robot arm in **MuJoCo**, built as the foundation of a Deep Reinforcement Learning (DRL) project. The arm moves a suction-style tool across an 8x8 grid on a board, following a path from a start cell to an end cell while keeping the tool pointing straight down.
+This repository contains a MuJoCo model of a UFactory xArm6, scripts for checking
+its reach and moving a mathematically defined tool tip over a board, and several
+grid-navigation reinforcement-learning experiments. It is a simulation and
+algorithm-comparison project; it is **not yet a complete pick-and-place system**.
 
-The long-term goal is a pick-and-place system where RL handles the path-finding. This README documents what has been built so far, how to reproduce it, how the code works, and what comes next.
+The robot movement scripts use inverse kinematics and MuJoCo physics. The current
+RL training and algorithm benchmark instead operate on a discrete grid: they do
+not simulate robot dynamics, grasping, a suction tool, or physical arm collisions.
 
----
+See [RESULTS.md](RESULTS.md) for the recorded training summaries, the three-policy
+benchmark, and the separate Q-table result.
 
-## Table of contents
+## Contents
 
-1. [Project goal](#1-project-goal)
-2. [Current status](#2-current-status)
-3. [Folder structure](#3-folder-structure)
-4. [Requirements and setup](#4-requirements-and-setup)
-5. [Step 1: Build the robot model](#5-step-1-build-the-robot-model)
-6. [Step 2: The scene file](#6-step-2-the-scene-file)
-7. [Step 3: Move the arm along a grid path](#7-step-3-move-the-arm-along-a-grid-path)
-8. [How the code works](#8-how-the-code-works)
-9. [Tuning notes](#9-tuning-notes)
-10. [Known limitations](#10-known-limitations)
-11. [Troubleshooting](#11-troubleshooting)
-12. [Roadmap](#12-roadmap)
-13. [Moving to the real arm](#13-moving-to-the-real-arm)
+- [Project status and scope](#project-status-and-scope)
+- [Repository layout](#repository-layout)
+- [Requirements and environment](#requirements-and-environment)
+- [Run the MuJoCo arm](#run-the-mujoco-arm)
+- [Grid environment and algorithms](#grid-environment-and-algorithms)
+- [Train the algorithms](#train-the-algorithms)
+- [Evaluate and compare policies](#evaluate-and-compare-policies)
+- [Saved models and logs](#saved-models-and-logs)
+- [Important caveats](#important-caveats)
+- [Troubleshooting](#troubleshooting)
 
----
+## Project status and scope
 
-## 1. Project goal
+### Implemented
 
-The end goal is a system that:
+- An xArm6 robot description and MuJoCo MJCF model, with six position actuators.
+- A MuJoCo scene containing a board, floor, lighting, and goal marker.
+- A numerical inverse-kinematics solver in `path_move.py` that targets a tool tip
+  and keeps its assumed tool axis pointing down.
+- A scripted cell-to-cell arm path and reach/collision investigation utilities.
+- Grid-only implementations of tabular Q-learning, neural Q-learning (QNN/DQN),
+  REINFORCE, and one-step Actor-Critic.
+- Three fixed obstacle layouts and a seeded grid-only benchmark for comparing the
+  three neural policies.
 
-1. Detects a wooden piece on a table using computer vision.
-2. Picks it up with a vacuum suction tool.
-3. Carries it through a maze of obstacles to a destination.
-4. Places it at the destination.
+### Not implemented
 
-The **path-finding** stage is where reinforcement learning is used. The policy should generalize: it should still work when the start position, end position, and obstacle layout change.
+- A physical suction cup or gripper model, grasp/release behavior, or payload.
+- A camera pipeline, object detection, or calibrated image-to-board mapping.
+- A physical-arm connection or real-robot validation.
+- A benchmark of the Q-table on the three 9×13 benchmark layouts. Its saved table
+  is for a different 7×13 grid; details are in [RESULTS.md](RESULTS.md).
+- A benchmark that runs the robot arm through the learned paths. The current
+  algorithm comparison evaluates grid moves only.
 
-The work is simulation-first. Running on the physical xArm6 is a later goal.
+## Repository layout
 
-## 2. Current status
-
-Done:
-
-- xArm6 model converted from the official `xarm_ros2` repository into a MuJoCo model.
-- Scene with a board, a goal marker, a floor, lighting, and position actuators for all six joints.
-- Stable simulation (shaking fixed with joint armature, damping and a better integrator).
-- A grid on the board with conversion from cell index to table coordinates in meters.
-- Inverse kinematics (IK) that places the tool tip at an (x, y, z) target **and** keeps the tool axis pointing straight down.
-- Straight-line movement from cell to cell along a path, verified in the viewer.
-
-Not done yet:
-
-- Obstacles / maze in the scene.
-- Obstacle-aware path planning (A*) and the RL policy.
-- A gripper or suction cup model (the tool is currently defined mathematically).
-- Computer vision, grasping, and placing.
-- Any work on the real arm.
-
-## 3. Folder structure
-
-```
-mujoco_trial/
-├── make_xarm6.py              # converts the xarm_ros2 xacro into URDF and MJCF
-├── xArm/
-│   └── xarm_ros2/             # cloned UFactory repository (source of URDF and meshes)
-└── xarm6_mujoco/
-    ├── xarm6.urdf             # generated by make_xarm6.py
-    ├── xarm6.xml              # generated MJCF robot model (do not edit by hand)
-    ├── scene.xml              # hand-written scene: board, marker, motors, physics options
-    ├── path_move.py           # grid path following with a downward-facing tool
-    └── xarm_description/      # copy of the package with meshes (made by make_xarm6.py)
-```
-
-`xarm6.xml` is regenerated whenever `make_xarm6.py` runs. All hand edits (actuators, board, physics settings) live in `scene.xml`, which includes the generated file.
-
-## 4. Requirements and setup
-
-- Windows (commands below use `cmd`; the code also works on Linux/macOS with path changes)
-- Python 3
-- Python packages: `mujoco`, `numpy`, `xacro`
-
-```bat
-pip install mujoco numpy xacro
+```text
+.
+├── scene.xml                 # Main xArm6 MuJoCo scene
+├── xarm6.xml                 # MuJoCo robot model included by the scenes
+├── xarm6.urdf                # Robot description
+├── xarm_description/         # xArm description package, URDF/xacro and meshes
+├── run_xarm6.py              # Open the main scene and apply joint targets
+├── path_move.py              # IK-based movement over a fixed 8x8 cell region
+├── check_reach.py            # Check tool-tip IK reachability over a grid
+├── max_reach.py              # Reach investigation utility
+├── collision_test.py         # Collision/contact investigation utility
+├── test.py                   # Main saved-policy grid benchmark runner
+├── test_algos.py             # Alternate benchmark runner; see caveats below
+├── Results.txt               # Existing text result snapshot
+├── rl_mujoco/                # Initial obstacle-free tabular Q-learning
+├── rl_obstacle/              # Obstacle-aware tabular Q-learning and arm playback
+├── qnn/                      # Neural Q-learning (DQN-style)
+├── ac/                       # Actor-Critic
+├── policy/                   # REINFORCE policy gradient
+└── test/
+    ├── benchmark_grid.py     # Grid parsing, obstacle rasterization and task pairs
+    ├── scene_new_1.xml       # Benchmark layout 1
+    ├── scene_new_2.xml       # Benchmark layout 2
+    ├── scene_new_3.xml       # Benchmark layout 3
+    └── comparison_results.txt
 ```
 
-Clone the UFactory ROS2 repository into the project folder:
+Each algorithm folder contains its own `train_*.py`, grid helpers, scene, and
+playback script. The `qnn` folder also contains experimental model/log snapshots
+in subfolders; they are not the three-model benchmark result set.
 
-```bat
-git clone https://github.com/xArm-Developer/xarm_ros2.git
+The robot files `xarm6.xml` and `xarm6.urdf` are checked-in model artifacts. A
+model-generation script is not present in this repository snapshot. The
+`xarm_description/` assets provide the robot-description source and meshes.
+
+## Requirements and environment
+
+The project is developed against Python with:
+
+- MuJoCo Python bindings (`mujoco`)
+- NumPy (`numpy`)
+- PyTorch (`torch`) for QNN/DQN, REINFORCE, Actor-Critic, and the saved-model
+  benchmark
+
+There is no checked-in environment lock file, so package versions are not pinned.
+On the author's machine, the environment is named `drl`. Activate it before
+running the commands below:
+
+```powershell
+conda activate drl
+python -c "import mujoco, numpy, torch; print('MuJoCo, NumPy, and PyTorch are available')"
 ```
 
-## 5. Step 1: Build the robot model
+If these packages are missing from your environment, install them there:
 
-UFactory ships the robot as **xacro** templates (templated URDF) written for ROS, and MuJoCo cannot read these directly. `make_xarm6.py` converts them in these stages:
-
-1. **Copy** the `xarm_description` package into `xarm6_mujoco/` so the originals are never modified.
-2. **Replace** `$(find xarm_description)` in every xacro file with the real folder path (this substitution normally needs a ROS install).
-3. **Run xacro** on the top-level device file with `dof=6` and `robot_type=xarm`. Running `xarm6.urdf.xacro` alone produces an empty robot (0 joints), because that file only defines a macro.
-4. **Fix mesh paths** from `package://xarm_description/meshes/...` to relative paths MuJoCo can load.
-5. **Insert a `<mujoco>` compiler tag** (`balanceinertia="true"`, `discardvisual="false"`) so MuJoCo keeps the visual meshes and fixes unrealistic inertias.
-6. **Load the URDF in MuJoCo** and save it as `xarm6.xml`.
-
-The key line that makes the conversion work:
-
-```python
-xacro_file = os.path.join(copy, "urdf", "xarm_device.urdf.xacro")
-doc = xacro.process_file(xacro_file, mappings={"dof": "6", "robot_type": "xarm"})
+```powershell
+python -m pip install mujoco numpy torch
 ```
 
-Run it:
+Run commands from the repository root unless a step explicitly changes into an
+algorithm folder. Some training and playback scripts use relative scene/model
+paths and therefore expect the algorithm folder to be the working directory.
 
-```bat
-python make_xarm6.py
+## Run the MuJoCo arm
+
+From the repository root, open the main scene with a viewer:
+
+```powershell
+python run_xarm6.py
 ```
 
-Expected output:
+Move the arm along the example path:
 
-```
-links in urdf: 10
-dae references: 0
-joints: 6 bodies: 7
-0 joint1
-...
-5 joint6
-```
-
-Notes:
-
-- 10 links vs 7 bodies is normal. MuJoCo merges links connected by fixed joints.
-- The xArm6 meshes are `.stl`, which MuJoCo reads directly. `.dae` files are not supported.
-
-## 6. Step 2: The scene file
-
-`scene.xml` assembles the whole simulated world. It includes the generated robot and adds everything else.
-
-| Section | What it does |
-|---|---|
-| `<default>` | Sets joint `armature="0.1"`, `damping="2"`, `frictionloss="0.1"` for all joints. Placed **before** the include so it applies to the robot. |
-| `<include file="xarm6.xml"/>` | Pulls in the generated robot. |
-| `<option>` | Gravity, `timestep="0.002"`, `integrator="implicitfast"`. |
-| `<visual>` | Brighter headlight so the scene is easier to see. |
-| Board geom | 0.5 m x 0.5 m x 2 cm box centered at (0.4, 0), top surface at z = 0.02. |
-| Goal body | A red sphere marker (`mocap="true"`, collisions off). Moved from code, not by physics. Not used by `path_move.py` yet. |
-| Floor and light | Plane and a lamp above the scene. |
-| `<actuator>` | Six position actuators (`act1` to `act6`), one per joint, with `kp`/`kv` gains. |
-
-Position actuators apply force = `kp` x (target angle - current angle) - `kv` x (joint speed). In code, the six target angles are set with `data.ctrl[:6] = q`.
-
-Check the scene in the viewer without any code:
-
-```bat
-cd xarm6_mujoco
-python -m mujoco.viewer --mjcf scene.xml
-```
-
-The **Control** panel on the right has one slider per joint.
-
-### How the grid sits on the board
-
-| | x range (m) | y range (m) |
-|---|---|---|
-| Board | 0.15 to 0.65 | -0.25 to 0.25 |
-| Grid (`X_MIN=0.2`, `Y_MIN=-0.2`, 8 cells of 5 cm) | 0.2 to 0.6 | -0.2 to 0.2 |
-
-The grid sits inside the board with a 5 cm margin. If the board or grid settings change, keep the two consistent.
-
-## 7. Step 3: Move the arm along a grid path
-
-```bat
-cd xarm6_mujoco
+```powershell
 python path_move.py
 ```
 
-The script places the arm at the start cell, then visits each cell on the path in order, printing the target, the measured position, and the tool tilt for each:
+`path_move.py` defines an 8×8 route region with 5 cm cells. Its start and end
+cells, tool assumptions, and target height are set near the top of the file:
 
+- `START_CELL`, `END_CELL`: route endpoints as `(column, row)`.
+- `X_MIN`, `Y_MIN`, `CELL`, `N`: grid placement and resolution.
+- `CARRY_Z`: target tool-tip height in world coordinates.
+- `TOOL_AXIS`, `TOOL_OFFSET`: assumed tool direction and tip offset in `link6`'s
+  local frame.
+
+The script uses damped least-squares IK, interpolates the end-effector target
+through waypoints, and sends joint targets to the position actuators. The tool is
+defined mathematically; there is no modeled suction geometry or grasp.
+
+Other useful investigation scripts include `check_reach.py`,
+`collision_test.py`, and `max_reach.py`. `collision_test.py` can be computationally
+intensive and may open a viewer depending on its settings.
+
+## Grid environment and algorithms
+
+### Common task
+
+The RL task is a two-dimensional, four-connected grid-navigation problem:
+
+- **Actions:** move one cell in `+x`, `-x`, `+y`, or `-y`.
+- **State inputs for the neural policies:** goal displacement `(goal_x - x,
+  goal_y - y)` plus four indicators for whether each neighboring cell is blocked
+  or off the board.
+- **Typical rewards:** +100 for reaching the goal, -1 per move, and -10 for an
+  invalid move in the neural training implementations.
+- **Obstacles:** the obstacle grid helpers rasterize named box geoms beginning
+  with `obstacle`, using 5 cm nominal cells and a 1 cm clearance margin.
+
+The learning environment is grid-only. In particular, a grid crash is not a
+MuJoCo arm collision, and a successful grid route does not establish that the
+robot can physically reach every cell.
+
+### Algorithms
+
+| Folder | Method | Saved policy |
+|---|---|---|
+| `rl_mujoco/`, `rl_obstacle/` | Tabular Q-learning | `q_table.npz` |
+| `qnn/` | Neural Q-learning / DQN-style Q network | `q_model.pth` |
+| `policy/` | REINFORCE policy gradient | `reinforce_model.pth` |
+| `ac/` | One-step Actor-Critic | `actor_model.pth` |
+
+The tabular state explicitly indexes position, goal, and action. The neural
+policies share the six-feature state representation and each output four action
+scores/probabilities. Training scripts currently use 50,000 episodes. They use
+different update rules and their logged training win rates are measurements in
+their training environment, not directly comparable test-set scores.
+
+The two tabular experiments are distinct:
+
+- `rl_mujoco/` is the earlier obstacle-free experiment.
+- `rl_obstacle/` reads a fixed obstacle scene and saves the table used by the
+  current benchmark runner.
+
+## Train the algorithms
+
+Train from each method's directory so its relative XML and output paths resolve:
+
+```powershell
+cd rl_obstacle
+python train_rl.py
 ```
-start pose: position error 0.0005 m, tilt 0.1 deg
-path: [(0, 0), (1, 1), (2, 2), ...]
-cell (0, 0) target (0.225, -0.175) actual [ 0.219 -0.171] tilt 1.2 deg ok
-...
+
+```powershell
+cd ..\qnn
+python train_dqn.py
 ```
 
-Change the route by editing `START_CELL` and `END_CELL` near the top of the file. The cell notation is (column `i`, row `j`).
+```powershell
+cd ..\policy
+python train_pi.py
+```
 
-## 8. How the code works
+```powershell
+cd ..\ac
+python train_ac.py
+```
 
-### Settings
+Training writes or replaces the model and log files in the corresponding
+algorithm folder. Q-table training prints periodic checks to the console and
+saves `q_table.npz`; it does not persist a comparable episode-by-episode text
+log in the current repository snapshot. Read [RESULTS.md](RESULTS.md) before
+comparing logged training numbers with the separate benchmark.
 
-| Name | Meaning |
+To try a trained policy in the arm viewer, use the matching playback script from
+its algorithm folder (for example `qnn/play_arm_dqn.py` or
+`policy/play_arm_pi.py`). Playback scripts and checkpoints are still evolving;
+see [Important caveats](#important-caveats) for known path/name drift.
+
+## Evaluate and compare policies
+
+The recorded benchmark is grid-only. The main runner is `test.py`, invoked at the
+repository root:
+
+```powershell
+python test.py
+```
+
+It loads the saved QNN/DQN, Actor-Critic, and REINFORCE policies and attempts the
+Q-table. The Q-table's different grid dimensions cause its evaluations to be
+rejected, as described below. The three neural policies are tested on 10 seeded
+start/goal pairs per scene in `test/`. The runner writes per-pair paths and
+aggregate summaries to `test/comparison_results.txt`. `Results.txt` is an
+additional text snapshot; the interpreted results and their limitations are
+documented in [RESULTS.md](RESULTS.md).
+
+The benchmark reports:
+
+- success, crash, and timeout counts;
+- mean moves and reward over completed evaluations;
+- mean policy inference time in milliseconds; and
+- successful-path efficiency, computed as shortest-path length divided by
+  policy-path length (100% means a shortest path).
+
+The three benchmark scenes are 9×13 grids with 25, 32, and 42 blocked cells.
+Their task pairs are generated with fixed seeds, making the saved comparison
+repeatable. Inference times are machine- and runtime-dependent.
+
+## Saved models and logs
+
+| Algorithm | Main model artifact | Training log |
+|---|---|---|
+| Tabular Q-learning | `rl_obstacle/q_table.npz` | Periodic checks printed to console; no persistent training log |
+| QNN/DQN | `qnn/q_model.pth` | `qnn/qnn_train_info.txt` |
+| REINFORCE | `policy/reinforce_model.pth` | `policy/reinforce_train_info.txt` |
+| Actor-Critic | `ac/actor_model.pth` (actor) and `ac/critic_model.pth` (critic) | `ac/actor_critic_train_info.txt` |
+
+Checkpoint files are also present for some neural runs. Use the architecture
+defined by the corresponding training script when loading them; files named
+“checkpoint” and “model” may represent different save points.
+
+## Important caveats
+
+1. **The Q-table was not evaluated in the three-scene comparison.** Its saved
+   shape is `(7, 13, 7, 13, 4)`, matching the smaller 7×13 training grid, while
+   the benchmark scenes are 9×13. The benchmark runner detects the mismatch and
+   reports no completed Q-table evaluations. Its training artifact and a
+   separate same-grid check are reported in [RESULTS.md](RESULTS.md); do not
+   rank that score against the neural benchmark scores.
+2. **There are two similar benchmark scripts.** `test.py` uses the checkpoint
+   names currently present in the repository. `test_algos.py` references
+   different Actor-Critic checkpoint/class names and does not match the current
+   `ac/` files. Use `test.py` to reproduce the saved comparison.
+3. **Training metrics and benchmark metrics use different task sets.** The
+   training logs report periodic 200-episode checks in each method's training
+   environment. The benchmark uses three fixed unseen layouts and ten common
+   pairs per layout. Do not compare these numbers as if they were one test.
+4. **No uncertainty estimates are reported.** Thirty benchmark tasks per
+   neural method are useful for a project snapshot, but are too few to establish
+   broad generalization or statistical significance.
+5. **The RL result is not a physical-robot result.** The abstract grid planner
+   does not model arm geometry, IK failures, dynamics, tool contact, or grasping.
+6. **The physical grid and simulated board differ by script.** `path_move.py`
+   uses a hard-coded 8×8 region, whereas the RL folders derive their grid from
+   their own XML scenes. Confirm scene dimensions, cell size, and tool reach
+   before transferring a learned route to arm playback.
+
+## Troubleshooting
+
+| Symptom | Likely explanation |
 |---|---|
-| `X_MIN, Y_MIN` | Board corner of the grid, in meters, in the MuJoCo world frame |
-| `CELL`, `N` | Cell size (m) and number of cells per side |
-| `CARRY_Z` | Height of the tool tip while moving |
-| `START_CELL`, `END_CELL` | Ends of the path |
-| `BODY_NAME` | The last link of the arm (`link6`) |
-| `TOOL_AXIS` | Direction the suction cup points, in `link6`'s own frame |
-| `TOOL_OFFSET` | Distance from the flange to the cup tip, in `link6`'s frame |
-| `DOWN` | The world direction the tool should point: (0, 0, -1) |
+| `ModuleNotFoundError: mujoco` or `torch` | Activate the intended environment with `conda activate drl` and check its installed packages. |
+| XML or mesh cannot be loaded | Run from the expected working directory and check that the referenced `xarm6.xml` and `xarm_description/` assets are present. |
+| `q_table.npz` shape does not match the grid | The table and scene use different dimensions. Retrain for the target grid or use a compatible scene; do not silently reshape the table. |
+| IK reports a large error or tilt | The target may be unreachable under the tool-orientation and joint-limit constraints. Check board placement, target height, and `TOOL_AXIS`/`TOOL_OFFSET`. |
+| A learned policy repeats cells or times out | The policy can enter a loop in a layout unlike its training scene. Inspect the reported path and evaluate with more task pairs. |
+| Arm motion differs from grid paths | Grid evaluation abstracts away IK, trajectory tracking, contact, and arm collisions. Validate each route in MuJoCo before any real-world use. |
 
-### Grid helpers
-
-- `cell_to_xy(i, j)` converts a cell index to table coordinates at the cell center.
-- `make_path(start, end)` returns the list of cells along a straight line from start to end, using a plain loop. This is the function that will later be replaced by an obstacle-aware planner or the RL policy.
-
-### Tool state
-
-`tool_state(d)` computes, in the world frame:
-
-- the tool tip position (flange position + rotated tool offset), and
-- the direction the tool is pointing (rotated tool axis).
-
-`tilt_degrees(axis)` is the angle between that direction and straight down.
-
-### Inverse kinematics (`solve_ik`)
-
-IK answers "which six joint angles put the tool tip at this point, pointing down?" It works by repeated small corrections on a scratch copy of the simulation data:
-
-1. Compute the position error (target minus tip) and the orientation error (`cross(axis, DOWN)`, which is zero when the tool points down).
-2. Get the Jacobian from MuJoCo (`mj_jac`): how each joint's motion moves and rotates the tool. Position and rotation rows are stacked into a 6x6 matrix.
-3. Compute joint changes with damped least squares: `dq = J^T (J J^T + 1e-4 I)^-1 err`. The damping term keeps steps stable near awkward poses.
-4. Apply half the step, clip to the joint limits, and repeat (up to 300 times, stopping at under 1 mm error).
-5. Return the joint angles, the final position error, and the final tilt, so the caller can reject bad solutions.
-
-Rotation around the tool axis is left free. A suction cup is rotationally symmetric, so this gives the solver extra freedom.
-
-### Moving between cells (`move_to_xy`)
-
-Solving IK only for the final point would send each joint on its own path, and the tool would swing along an unpredictable curve. Instead:
-
-1. Split the straight line from the current tip position to the goal into 8 waypoints.
-2. Solve IK at each waypoint, **starting from the previous solution** so the arm doesn't jump to a different pose.
-3. Reject a waypoint if the position error exceeds 1 cm or the tilt exceeds 5 degrees.
-4. Write the angles to `data.ctrl[:6]` and run 60 physics steps so the arm follows.
-
-### Start pose
-
-The script solves IK for the start cell and writes the result directly into `data.qpos` and `data.ctrl`, so the arm begins at the start cell instead of swinging there from the home pose.
-
-## 9. Tuning notes
-
-### Shaking at startup
-
-The arm initially vibrated. Cause: stiff position actuators on very light links, which the default integrator could not handle. Fixes that worked (all in `scene.xml`):
-
-- `integrator="implicitfast"`
-- joint `armature="0.1"`, `damping="2"`, `frictionloss="0.1"`
-- `timestep="0.002"`
-
-### Position lag of about 1 cm
-
-Measured positions land about 1 cm short of the targets because the soft position actuators sag under gravity. Optional fix: add this line right after creating `data` in `path_move.py`:
-
-```python
-model.body_gravcomp[:] = 1.0
-```
-
-This compensates gravity for every link. Raising `kp` on the first three joints also reduces it.
-
-### Actuator gains
-
-Current values: `kp` 1000 / 1000 / 800 / 500 / 500 / 300 with `kv` at one tenth of `kp`. If the arm sags, raise `kp`. If it jitters, raise `kv` or lower `kp`.
-
-## 10. Known limitations
-
-- **Tool geometry is assumed.** `TOOL_AXIS = (0, 0, 1)` and `TOOL_OFFSET = (0, 0, 0.05)` are assumptions about `link6`. Check in the viewer that the flange faces the board when the printed tilt is near 0. If not, try other axes (`[1,0,0]`, `[0,1,0]`, `[0,0,-1]`). Set the offset to the real cup length once the tool is chosen.
-- **No physical tool.** The suction cup does not exist as geometry yet, so it has no collisions and cannot hold anything.
-- **Reachability while pointing down.** Some cells (especially close to the base) can be hard to reach with the tool vertical. In one run IK failed at the step toward cell (4, 4), and in the viewer joint 4 sat at the top of its range (6.28). The 1 cm failure threshold is also strict for intermediate waypoints. Options if this happens: move the board farther from the base, raise `CARRY_Z`, restrict the grid to reachable cells, or loosen the waypoint error threshold to about 2 cm.
-- **Straight-line paths only.** `make_path` ignores obstacles because none exist yet.
-- **Position control only.** The arm follows joint targets, with no force or contact control.
-- **The goal marker is unused** by the movement script.
-
-## 11. Troubleshooting
-
-| Problem | Likely cause and fix |
-|---|---|
-| `links in urdf: 0` | Running `xarm6.urdf.xacro` directly. Use `xarm_device.urdf.xacro` with `dof` and `robot_type` mappings. |
-| xacro error about `$(find ...)` | The substitution step did not run. Check the replacement loop in `make_xarm6.py`. |
-| Meshes missing or grey | Mesh paths in `xarm6.xml` do not match the folder layout. |
-| `dae references` above 0 | MuJoCo cannot read `.dae`. Use the `.stl` version of the mesh. |
-| Arm shakes | Check `integrator="implicitfast"`, armature and damping in `scene.xml`. |
-| Arm sags | Raise `kp`, or enable gravity compensation. |
-| `IK failed at ...` | The point is outside what the arm can reach while pointing down. See known limitations. |
-| `link6` not found | Check the `<body name=...>` entries in `xarm6.xml`. |
-| Windows `find` / `head` errors | Use `dir /s /b` and `findstr` instead. |
-
-## 12. Roadmap
-
-1. **Obstacles:** add box geoms to the scene and build an occupancy grid from them, inflated by the size of the tool and the carried piece.
-2. **Planner baseline:** A* over the occupancy grid, replacing `make_path`. This is the reference for judging the RL policy.
-3. **RL environment:** a fast 2D grid environment (no physics) with randomized start, goal and obstacles each episode, trained with PPO (stable-baselines3). Start with an empty grid and add obstacles gradually.
-4. **Evaluation:** measure success rate and path length against A* on layouts the policy has never seen.
-5. **Bridge to MuJoCo:** run the trained policy's moves through `move_to_xy`, with the real gripper position fed back each step.
-6. **Gripper model:** a suction tool with a site at the tip, and attach/release logic.
-7. **Computer vision:** detect the wooden piece from a simulated camera and convert pixels to table coordinates.
-8. **Pick and place** around the planned path.
-9. **Real arm.**
-
-## 13. Moving to the real arm
-
-The sim and the real setup should share one coordinate frame, chosen as the **robot base frame** in meters. Nothing needs scaling because MuJoCo already works in meters.
-
-What to measure on the real setup (relative to the base):
-
-1. The board corner position (x, y).
-2. The board height (z).
-3. The board rotation relative to the base axes (aligning it square with the arm is easiest).
-4. The cell size.
-
-A more accurate method is to jog the real arm to touch the board corners and read the end-effector pose reported by the controller (the xArm reports millimeters, so divide by 1000).
-
-Other points:
-
-- Set the tool center point (TCP) offset on the real controller so commanded positions mean the cup tip, matching `TOOL_OFFSET`.
-- The xArm SDK accepts Cartesian targets and solves IK on the controller, so the real arm needs only the target cell converted to (x, y, z) and an orientation.
-- The arm geometry transfers from the URDF. The simulated dynamics (`kp`, `kv`, damping) do not, since the real arm has its own controller.
-- A camera adds a pixel-to-board calibration step (for example, markers at known board corners and an OpenCV homography).
-- For first runs: slow speeds, e-stop within reach, controller workspace limits set, and one cell at a time.
-
----
-
-*Source of the robot description: [xArm-Developer/xarm_ros2](https://github.com/xArm-Developer/xarm_ros2). Physics engine: [MuJoCo](https://mujoco.org).*
+The robot description originates from the
+[xArm-Developer/xarm_ros2](https://github.com/xArm-Developer/xarm_ros2) project.
+The simulator is [MuJoCo](https://mujoco.org/).

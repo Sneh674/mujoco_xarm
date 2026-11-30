@@ -1,0 +1,27 @@
+=== scene_new_1.xml | 9x13 | blocked=25 ===
+Scene summary:
+Q-table: no completed evaluations
+QNN/DQN: success=10/10 (100.0%), crashes=0, timeouts=0, mean moves=7.90, mean reward=93.10, mean time=0.745 ms, successful path efficiency=91.3%
+Actor-Critic: success=10/10 (100.0%), crashes=0, timeouts=0, mean moves=6.90, mean reward=94.10, mean time=0.568 ms, successful path efficiency=98.6%
+REINFORCE: success=10/10 (100.0%), crashes=0, timeouts=0, mean moves=8.30, mean reward=92.70, mean time=0.510 ms, successful path efficiency=89.6%
+
+=== scene_new_2.xml | 9x13 | blocked=32 ===
+Scene summary:
+Q-table: no completed evaluations
+QNN/DQN: success=5/10 (50.0%), crashes=1, timeouts=4, mean moves=49.00, mean reward=0.60, mean time=4.012 ms, successful path efficiency=100.0%
+Actor-Critic: success=5/10 (50.0%), crashes=3, timeouts=2, mean moves=27.50, mean reward=20.30, mean time=1.561 ms, successful path efficiency=100.0%
+REINFORCE: success=5/10 (50.0%), crashes=1, timeouts=4, mean moves=49.60, mean reward=0.00, mean time=2.593 ms, successful path efficiency=100.0%
+
+=== scene_new_3.xml | 9x13 | blocked=42 ===
+Scene 3 summary:
+Q-table: no completed evaluations
+QNN/DQN: success=10/10 (100.0%), crashes=0, timeouts=0, mean moves=5.70, mean reward=95.30, mean time=0.579 ms, successful path efficiency=100.0%
+Actor-Critic: success=9/10 (90.0%), crashes=0, timeouts=1, mean moves=16.70, mean reward=74.20, mean time=1.073 ms, successful path efficiency=96.8%
+REINFORCE: success=10/10 (100.0%), crashes=0, timeouts=0, mean moves=6.10, mean reward=94.90, mean time=0.418 ms, successful path efficiency=96.9%
+
+=== OVERALL SUMMARY ===
+Q-table: no completed evaluations
+QNN/DQN: success=25/30 (83.3%), crashes=1, timeouts=4, mean moves=20.87, mean reward=63.00, mean time=1.779 ms, successful path efficiency=96.5%
+Actor-Critic: success=24/30 (80.0%), crashes=3, timeouts=3, mean moves=17.03, mean reward=62.87, mean time=1.067 ms, successful path efficiency=98.2%
+REINFORCE: success=25/30 (83.3%), crashes=1, timeouts=4, mean moves=21.33, mean reward=62.53, mean time=1.174 ms, successful path efficiency=94.6%
+Expected 30 evaluations per available algorithm; fewer indicates errors or missing models.

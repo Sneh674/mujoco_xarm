@@ -23,10 +23,10 @@ import time
 
 start_time = time.time()
 
-file_path = "train_info.txt"
+file_path = "qnn_train_info.txt"
 
-if os.path.exists(file_path):
-    os.remove(file_path)
+# if os.path.exists(file_path):
+#     os.remove(file_path)
 
 # print("File doesn't exists, Creating file...")
 open(file_path, "w").close()

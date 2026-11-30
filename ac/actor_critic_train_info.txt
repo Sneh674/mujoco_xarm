@@ -1,0 +1,400 @@
+episode 1000: reaches the goal in 76% of random tests
+crashed 11 out of 200 tests
+actor loss = 0.0011
+critic loss = 0.0033
+average actor loss = 0.0219
+average critic loss = 55.0249
+Time elapsed: 58.71 seconds
+
+episode 2000: reaches the goal in 79% of random tests
+crashed 5 out of 200 tests
+actor loss = 0.0000
+critic loss = 18.3610
+average actor loss = 0.0251
+average critic loss = 44.6139
+Time elapsed: 114.84 seconds
+
+episode 3000: reaches the goal in 68% of random tests
+crashed 6 out of 200 tests
+actor loss = 0.0000
+critic loss = 151.2149
+average actor loss = 0.0435
+average critic loss = 41.1611
+Time elapsed: 174.53 seconds
+
+episode 4000: reaches the goal in 68% of random tests
+crashed 3 out of 200 tests
+actor loss = 0.0000
+critic loss = 365.2801
+average actor loss = 0.0429
+average critic loss = 39.5820
+Time elapsed: 224.71 seconds
+
+episode 5000: reaches the goal in 70% of random tests
+crashed 3 out of 200 tests
+actor loss = -0.0000
+critic loss = 4.1955
+average actor loss = 0.0377
+average critic loss = 38.0450
+Time elapsed: 283.36 seconds
+
+episode 6000: reaches the goal in 60% of random tests
+crashed 1 out of 200 tests
+actor loss = 0.0000
+critic loss = 0.7720
+average actor loss = 0.0373
+average critic loss = 37.5175
+Time elapsed: 339.63 seconds
+
+episode 7000: reaches the goal in 79% of random tests
+crashed 0 out of 200 tests
+actor loss = 0.0000
+critic loss = 0.0000
+average actor loss = 0.0328
+average critic loss = 37.3705
+Time elapsed: 688.68 seconds
+
+episode 8000: reaches the goal in 77% of random tests
+crashed 5 out of 200 tests
+actor loss = 0.0000
+critic loss = 51.5467
+average actor loss = 0.0284
+average critic loss = 37.4263
+Time elapsed: 1198.90 seconds
+
+episode 9000: reaches the goal in 69% of random tests
+crashed 2 out of 200 tests
+actor loss = 0.0000
+critic loss = 27.1707
+average actor loss = 0.0270
+average critic loss = 38.4446
+Time elapsed: 1675.62 seconds
+
+episode 10000: reaches the goal in 74% of random tests
+crashed 4 out of 200 tests
+actor loss = -0.0000
+critic loss = 0.2224
+average actor loss = 0.0255
+average critic loss = 37.7338
+Time elapsed: 1903.49 seconds
+
+episode 11000: reaches the goal in 74% of random tests
+crashed 4 out of 200 tests
+actor loss = -0.0000
+critic loss = 18.2318
+average actor loss = 0.0236
+average critic loss = 36.9347
+Time elapsed: 1962.14 seconds
+
+episode 12000: reaches the goal in 68% of random tests
+crashed 3 out of 200 tests
+actor loss = -0.0000
+critic loss = 1.7472
+average actor loss = 0.0217
+average critic loss = 36.7224
+Time elapsed: 2021.78 seconds
+
+episode 13000: reaches the goal in 74% of random tests
+crashed 9 out of 200 tests
+actor loss = 0.0000
+critic loss = 214.5342
+average actor loss = 0.0213
+average critic loss = 35.8763
+Time elapsed: 2085.51 seconds
+
+episode 14000: reaches the goal in 70% of random tests
+crashed 14 out of 200 tests
+actor loss = -0.0000
+critic loss = 10.5213
+average actor loss = 0.0201
+average critic loss = 35.5485
+Time elapsed: 2141.77 seconds
+
+episode 15000: reaches the goal in 71% of random tests
+crashed 3 out of 200 tests
+actor loss = -0.0000
+critic loss = 0.8273
+average actor loss = 0.0185
+average critic loss = 35.4536
+Time elapsed: 2201.71 seconds
+
+episode 16000: reaches the goal in 79% of random tests
+crashed 1 out of 200 tests
+actor loss = -0.0000
+critic loss = 86.6942
+average actor loss = 0.0188
+average critic loss = 34.9915
+Time elapsed: 2259.52 seconds
+
+episode 17000: reaches the goal in 73% of random tests
+crashed 5 out of 200 tests
+actor loss = 0.0000
+critic loss = 1.1874
+average actor loss = 0.0182
+average critic loss = 34.7821
+Time elapsed: 2318.23 seconds
+
+episode 18000: reaches the goal in 81% of random tests
+crashed 7 out of 200 tests
+actor loss = -0.0000
+critic loss = 62.5226
+average actor loss = 0.0175
+average critic loss = 34.7358
+Time elapsed: 2379.38 seconds
+
+episode 19000: reaches the goal in 72% of random tests
+crashed 6 out of 200 tests
+actor loss = 0.0000
+critic loss = 109.7738
+average actor loss = 0.0171
+average critic loss = 35.2492
+Time elapsed: 2439.56 seconds
+
+episode 20000: reaches the goal in 74% of random tests
+crashed 3 out of 200 tests
+actor loss = 0.0000
+critic loss = 2.6364
+average actor loss = 0.0170
+average critic loss = 35.1642
+Time elapsed: 2501.53 seconds
+
+episode 21000: reaches the goal in 75% of random tests
+crashed 8 out of 200 tests
+actor loss = -0.0000
+critic loss = 1.9890
+average actor loss = 0.0164
+average critic loss = 35.4880
+Time elapsed: 2566.47 seconds
+
+episode 22000: reaches the goal in 64% of random tests
+crashed 4 out of 200 tests
+actor loss = 0.0000
+critic loss = 51.8143
+average actor loss = 0.0164
+average critic loss = 35.6937
+Time elapsed: 2622.83 seconds
+
+episode 23000: reaches the goal in 73% of random tests
+crashed 1 out of 200 tests
+actor loss = 0.0000
+critic loss = 120.2603
+average actor loss = 0.0161
+average critic loss = 35.4353
+Time elapsed: 2674.13 seconds
+
+episode 24000: reaches the goal in 65% of random tests
+crashed 13 out of 200 tests
+actor loss = 0.0000
+critic loss = 438.5195
+average actor loss = 0.0157
+average critic loss = 35.3193
+Time elapsed: 2727.49 seconds
+
+episode 25000: reaches the goal in 72% of random tests
+crashed 0 out of 200 tests
+actor loss = 0.0000
+critic loss = 105.5455
+average actor loss = 0.0150
+average critic loss = 34.9104
+Time elapsed: 2792.95 seconds
+
+episode 26000: reaches the goal in 79% of random tests
+crashed 1 out of 200 tests
+actor loss = -0.0000
+critic loss = 0.0159
+average actor loss = 0.0152
+average critic loss = 34.7098
+Time elapsed: 2845.83 seconds
+
+episode 27000: reaches the goal in 78% of random tests
+crashed 4 out of 200 tests
+actor loss = 0.0000
+critic loss = 1.9237
+average actor loss = 0.0152
+average critic loss = 34.7342
+Time elapsed: 2898.76 seconds
+
+episode 28000: reaches the goal in 78% of random tests
+crashed 0 out of 200 tests
+actor loss = -0.0000
+critic loss = 80.1323
+average actor loss = 0.0147
+average critic loss = 34.5912
+Time elapsed: 2957.85 seconds
+
+episode 29000: reaches the goal in 75% of random tests
+crashed 0 out of 200 tests
+actor loss = 0.0000
+critic loss = 55.4230
+average actor loss = 0.0148
+average critic loss = 34.4299
+Time elapsed: 3013.06 seconds
+
+episode 30000: reaches the goal in 79% of random tests
+crashed 0 out of 200 tests
+actor loss = 0.0000
+critic loss = 45.9661
+average actor loss = 0.0143
+average critic loss = 34.3425
+Time elapsed: 3068.94 seconds
+
+episode 31000: reaches the goal in 72% of random tests
+crashed 4 out of 200 tests
+actor loss = -0.0000
+critic loss = 0.6931
+average actor loss = 0.0140
+average critic loss = 34.2228
+Time elapsed: 3124.65 seconds
+
+episode 32000: reaches the goal in 80% of random tests
+crashed 0 out of 200 tests
+actor loss = 0.0000
+critic loss = 141.9684
+average actor loss = 0.0138
+average critic loss = 34.2087
+Time elapsed: 3185.24 seconds
+
+episode 33000: reaches the goal in 79% of random tests
+crashed 2 out of 200 tests
+actor loss = -0.0000
+critic loss = 4.9770
+average actor loss = 0.0135
+average critic loss = 34.1018
+Time elapsed: 3248.65 seconds
+
+episode 34000: reaches the goal in 76% of random tests
+crashed 1 out of 200 tests
+actor loss = -0.0000
+critic loss = 44.6550
+average actor loss = 0.0132
+average critic loss = 34.1487
+Time elapsed: 3311.20 seconds
+
+episode 35000: reaches the goal in 75% of random tests
+crashed 3 out of 200 tests
+actor loss = 0.0000
+critic loss = 0.0010
+average actor loss = 0.0127
+average critic loss = 34.1766
+Time elapsed: 3376.95 seconds
+
+episode 36000: reaches the goal in 76% of random tests
+crashed 2 out of 200 tests
+actor loss = -0.0000
+critic loss = 0.0842
+average actor loss = 0.0123
+average critic loss = 34.3714
+Time elapsed: 3435.78 seconds
+
+episode 37000: reaches the goal in 72% of random tests
+crashed 1 out of 200 tests
+actor loss = 0.0000
+critic loss = 25.3423
+average actor loss = 0.0121
+average critic loss = 34.4576
+Time elapsed: 3492.68 seconds
+
+episode 38000: reaches the goal in 80% of random tests
+crashed 0 out of 200 tests
+actor loss = -0.0000
+critic loss = 4.5004
+average actor loss = 0.0119
+average critic loss = 34.3153
+Time elapsed: 3554.34 seconds
+
+episode 39000: reaches the goal in 68% of random tests
+crashed 4 out of 200 tests
+actor loss = 0.0000
+critic loss = 5.8366
+average actor loss = 0.0115
+average critic loss = 34.2104
+Time elapsed: 3617.80 seconds
+
+episode 40000: reaches the goal in 80% of random tests
+crashed 2 out of 200 tests
+actor loss = -0.0000
+critic loss = 35.2521
+average actor loss = 0.0112
+average critic loss = 34.3070
+Time elapsed: 3688.85 seconds
+
+episode 41000: reaches the goal in 75% of random tests
+crashed 7 out of 200 tests
+actor loss = -0.0000
+critic loss = 0.0722
+average actor loss = 0.0109
+average critic loss = 34.3743
+Time elapsed: 3751.97 seconds
+
+episode 42000: reaches the goal in 70% of random tests
+crashed 2 out of 200 tests
+actor loss = 0.0000
+critic loss = 68.4720
+average actor loss = 0.0106
+average critic loss = 34.3467
+Time elapsed: 3813.40 seconds
+
+episode 43000: reaches the goal in 72% of random tests
+crashed 10 out of 200 tests
+actor loss = -0.0000
+critic loss = 187.0503
+average actor loss = 0.0103
+average critic loss = 34.2750
+Time elapsed: 3880.62 seconds
+
+episode 44000: reaches the goal in 71% of random tests
+crashed 0 out of 200 tests
+actor loss = 0.0000
+critic loss = 18.2961
+average actor loss = 0.0101
+average critic loss = 34.3259
+Time elapsed: 3944.88 seconds
+
+episode 45000: reaches the goal in 71% of random tests
+crashed 10 out of 200 tests
+actor loss = -0.0000
+critic loss = 434.5175
+average actor loss = 0.0099
+average critic loss = 34.3250
+Time elapsed: 4008.11 seconds
+
+episode 46000: reaches the goal in 72% of random tests
+crashed 8 out of 200 tests
+actor loss = -0.0000
+critic loss = 62.7170
+average actor loss = 0.0098
+average critic loss = 34.6120
+Time elapsed: 4072.43 seconds
+
+episode 47000: reaches the goal in 76% of random tests
+crashed 3 out of 200 tests
+actor loss = -0.0000
+critic loss = 224.0319
+average actor loss = 0.0096
+average critic loss = 34.6541
+Time elapsed: 4134.93 seconds
+
+episode 48000: reaches the goal in 72% of random tests
+crashed 19 out of 200 tests
+actor loss = -0.0000
+critic loss = 55.6473
+average actor loss = 0.0093
+average critic loss = 34.8507
+Time elapsed: 4205.61 seconds
+
+episode 49000: reaches the goal in 66% of random tests
+crashed 8 out of 200 tests
+actor loss = 0.0000
+critic loss = 255.3284
+average actor loss = 0.0090
+average critic loss = 34.8181
+Time elapsed: 4277.20 seconds
+
+episode 50000: reaches the goal in 65% of random tests
+crashed 3 out of 200 tests
+actor loss = -0.0000
+critic loss = 11.6132
+average actor loss = 0.0089
+average critic loss = 34.6609
+Time elapsed: 4346.74 seconds
+

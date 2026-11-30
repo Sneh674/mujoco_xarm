@@ -1,0 +1,350 @@
+################################
+loss for episode 1000 = 329.4444274902344
+average loss after episode 1000 = 137.435302734375
+-------------------------------
+episode 1000: reaches the goal in 80% of random tests
+	crashed 38 out of 200 tests
+	Time elapsed: 1218.03 seconds
+################################
+loss for episode 2000 = 179.4296112060547
+average loss after episode 2000 = 117.37065887451172
+-------------------------------
+episode 2000: reaches the goal in 88% of random tests
+	crashed 16 out of 200 tests
+	Time elapsed: 2413.62 seconds
+################################
+loss for episode 3000 = 93.00462341308594
+average loss after episode 3000 = 108.15795135498047
+-------------------------------
+episode 3000: reaches the goal in 83% of random tests
+	crashed 31 out of 200 tests
+	Time elapsed: 3720.40 seconds
+################################
+loss for episode 4000 = 135.3528594970703
+average loss after episode 4000 = 103.17642974853516
+-------------------------------
+episode 4000: reaches the goal in 80% of random tests
+	crashed 39 out of 200 tests
+	Time elapsed: 5405.59 seconds
+################################
+loss for episode 5000 = 70.58912658691406
+average loss after episode 5000 = 99.73885345458984
+-------------------------------
+episode 5000: reaches the goal in 82% of random tests
+	crashed 33 out of 200 tests
+	Time elapsed: 7561.31 seconds
+################################
+loss for episode 6000 = 140.70286560058594
+average loss after episode 6000 = 96.98396301269531
+-------------------------------
+episode 6000: reaches the goal in 83% of random tests
+	crashed 30 out of 200 tests
+	Time elapsed: 8852.42 seconds
+################################
+loss for episode 7000 = 21.53908348083496
+average loss after episode 7000 = 94.72142791748047
+-------------------------------
+episode 7000: reaches the goal in 86% of random tests
+	crashed 28 out of 200 tests
+	Time elapsed: 10110.06 seconds
+################################
+loss for episode 8000 = 83.73788452148438
+average loss after episode 8000 = 92.78018188476562
+-------------------------------
+episode 8000: reaches the goal in 88% of random tests
+	crashed 24 out of 200 tests
+	Time elapsed: 11095.56 seconds
+################################
+loss for episode 9000 = 30.884735107421875
+average loss after episode 9000 = 91.30262756347656
+-------------------------------
+episode 9000: reaches the goal in 78% of random tests
+	crashed 40 out of 200 tests
+	Time elapsed: 11542.86 seconds
+################################
+loss for episode 10000 = 53.94960403442383
+average loss after episode 10000 = 89.99400329589844
+-------------------------------
+episode 10000: reaches the goal in 80% of random tests
+	crashed 38 out of 200 tests
+	Time elapsed: 12001.17 seconds
+################################
+loss for episode 11000 = 48.0780029296875
+average loss after episode 11000 = 89.02782440185547
+-------------------------------
+episode 11000: reaches the goal in 88% of random tests
+	crashed 22 out of 200 tests
+	Time elapsed: 12474.88 seconds
+################################
+loss for episode 12000 = 77.63703155517578
+average loss after episode 12000 = 88.32245635986328
+-------------------------------
+episode 12000: reaches the goal in 88% of random tests
+	crashed 23 out of 200 tests
+	Time elapsed: 13930.55 seconds
+################################
+loss for episode 13000 = 91.90292358398438
+average loss after episode 13000 = 87.25143432617188
+-------------------------------
+episode 13000: reaches the goal in 90% of random tests
+	crashed 16 out of 200 tests
+	Time elapsed: 16501.80 seconds
+################################
+loss for episode 14000 = 0.16618162393569946
+average loss after episode 14000 = 86.41413116455078
+-------------------------------
+episode 14000: reaches the goal in 84% of random tests
+	crashed 30 out of 200 tests
+	Time elapsed: 19028.18 seconds
+################################
+loss for episode 15000 = 260.73211669921875
+average loss after episode 15000 = 85.590576171875
+-------------------------------
+episode 15000: reaches the goal in 92% of random tests
+	crashed 10 out of 200 tests
+	Time elapsed: 19592.23 seconds
+################################
+loss for episode 16000 = 179.68069458007812
+average loss after episode 16000 = 84.85879516601562
+-------------------------------
+episode 16000: reaches the goal in 90% of random tests
+	crashed 17 out of 200 tests
+	Time elapsed: 20069.83 seconds
+################################
+loss for episode 17000 = 1.102474331855774
+average loss after episode 17000 = 84.35462951660156
+-------------------------------
+episode 17000: reaches the goal in 88% of random tests
+	crashed 17 out of 200 tests
+	Time elapsed: 20525.88 seconds
+################################
+loss for episode 18000 = 337.5870666503906
+average loss after episode 18000 = 83.67950439453125
+-------------------------------
+episode 18000: reaches the goal in 83% of random tests
+	crashed 31 out of 200 tests
+	Time elapsed: 20999.56 seconds
+################################
+loss for episode 19000 = 34.720680236816406
+average loss after episode 19000 = 83.0813980102539
+-------------------------------
+episode 19000: reaches the goal in 92% of random tests
+	crashed 9 out of 200 tests
+	Time elapsed: 21465.21 seconds
+################################
+loss for episode 20000 = 193.7104949951172
+average loss after episode 20000 = 82.73672485351562
+-------------------------------
+episode 20000: reaches the goal in 81% of random tests
+	crashed 33 out of 200 tests
+	Time elapsed: 21936.00 seconds
+################################
+loss for episode 21000 = 0.6134071350097656
+average loss after episode 21000 = 82.3531494140625
+-------------------------------
+episode 21000: reaches the goal in 88% of random tests
+	crashed 17 out of 200 tests
+	Time elapsed: 22392.98 seconds
+################################
+loss for episode 22000 = 40.42670822143555
+average loss after episode 22000 = 81.88699340820312
+-------------------------------
+episode 22000: reaches the goal in 88% of random tests
+	crashed 18 out of 200 tests
+	Time elapsed: 22869.90 seconds
+################################
+loss for episode 23000 = 0.15796306729316711
+average loss after episode 23000 = 81.41686248779297
+-------------------------------
+episode 23000: reaches the goal in 86% of random tests
+	crashed 20 out of 200 tests
+	Time elapsed: 23322.68 seconds
+################################
+loss for episode 24000 = 35.6586799621582
+average loss after episode 24000 = 81.0970458984375
+-------------------------------
+episode 24000: reaches the goal in 86% of random tests
+	crashed 24 out of 200 tests
+	Time elapsed: 23797.41 seconds
+################################
+loss for episode 25000 = 66.45162963867188
+average loss after episode 25000 = 80.95063018798828
+-------------------------------
+episode 25000: reaches the goal in 94% of random tests
+	crashed 10 out of 200 tests
+	Time elapsed: 24268.08 seconds
+################################
+loss for episode 26000 = 4.7583909034729
+average loss after episode 26000 = 80.61420440673828
+-------------------------------
+episode 26000: reaches the goal in 84% of random tests
+	crashed 30 out of 200 tests
+	Time elapsed: 24753.10 seconds
+################################
+loss for episode 27000 = 218.13003540039062
+average loss after episode 27000 = 80.29634094238281
+-------------------------------
+episode 27000: reaches the goal in 92% of random tests
+	crashed 9 out of 200 tests
+	Time elapsed: 25216.77 seconds
+################################
+loss for episode 28000 = 12.319418907165527
+average loss after episode 28000 = 79.92288970947266
+-------------------------------
+episode 28000: reaches the goal in 86% of random tests
+	crashed 24 out of 200 tests
+	Time elapsed: 25680.67 seconds
+################################
+loss for episode 29000 = 165.85423278808594
+average loss after episode 29000 = 79.75481414794922
+-------------------------------
+episode 29000: reaches the goal in 92% of random tests
+	crashed 13 out of 200 tests
+	Time elapsed: 26140.30 seconds
+################################
+loss for episode 30000 = 484.8194274902344
+average loss after episode 30000 = 79.4759521484375
+-------------------------------
+episode 30000: reaches the goal in 90% of random tests
+	crashed 10 out of 200 tests
+	Time elapsed: 26612.10 seconds
+################################
+loss for episode 31000 = 0.253122478723526
+average loss after episode 31000 = 79.23074340820312
+-------------------------------
+episode 31000: reaches the goal in 89% of random tests
+	crashed 13 out of 200 tests
+	Time elapsed: 27093.66 seconds
+################################
+loss for episode 32000 = 63.334747314453125
+average loss after episode 32000 = 78.98153686523438
+-------------------------------
+episode 32000: reaches the goal in 84% of random tests
+	crashed 31 out of 200 tests
+	Time elapsed: 27577.61 seconds
+################################
+loss for episode 33000 = 30.300878524780273
+average loss after episode 33000 = 78.66564178466797
+-------------------------------
+episode 33000: reaches the goal in 92% of random tests
+	crashed 8 out of 200 tests
+	Time elapsed: 28048.01 seconds
+################################
+loss for episode 34000 = 23.393596649169922
+average loss after episode 34000 = 78.4773941040039
+-------------------------------
+episode 34000: reaches the goal in 89% of random tests
+	crashed 17 out of 200 tests
+	Time elapsed: 28518.57 seconds
+################################
+loss for episode 35000 = 208.3662872314453
+average loss after episode 35000 = 78.29449462890625
+-------------------------------
+episode 35000: reaches the goal in 85% of random tests
+	crashed 24 out of 200 tests
+	Time elapsed: 28975.45 seconds
+################################
+loss for episode 36000 = 34.452186584472656
+average loss after episode 36000 = 78.04605865478516
+-------------------------------
+episode 36000: reaches the goal in 92% of random tests
+	crashed 13 out of 200 tests
+	Time elapsed: 29430.15 seconds
+################################
+loss for episode 37000 = 0.7721007466316223
+average loss after episode 37000 = 77.81029510498047
+-------------------------------
+episode 37000: reaches the goal in 89% of random tests
+	crashed 20 out of 200 tests
+	Time elapsed: 29918.73 seconds
+################################
+loss for episode 38000 = 4.519970893859863
+average loss after episode 38000 = 77.56410217285156
+-------------------------------
+episode 38000: reaches the goal in 94% of random tests
+	crashed 10 out of 200 tests
+	Time elapsed: 30394.58 seconds
+################################
+loss for episode 39000 = 0.1296224147081375
+average loss after episode 39000 = 77.31111145019531
+-------------------------------
+episode 39000: reaches the goal in 94% of random tests
+	crashed 7 out of 200 tests
+	Time elapsed: 30863.73 seconds
+################################
+loss for episode 40000 = 241.10006713867188
+average loss after episode 40000 = 77.1107177734375
+-------------------------------
+episode 40000: reaches the goal in 90% of random tests
+	crashed 18 out of 200 tests
+	Time elapsed: 31320.05 seconds
+################################
+loss for episode 41000 = 1.9378503561019897
+average loss after episode 41000 = 76.8006820678711
+-------------------------------
+episode 41000: reaches the goal in 91% of random tests
+	crashed 16 out of 200 tests
+	Time elapsed: 31773.54 seconds
+################################
+loss for episode 42000 = 173.7757568359375
+average loss after episode 42000 = 76.63594055175781
+-------------------------------
+episode 42000: reaches the goal in 92% of random tests
+	crashed 13 out of 200 tests
+	Time elapsed: 32244.08 seconds
+################################
+loss for episode 43000 = 11.816353797912598
+average loss after episode 43000 = 76.5157241821289
+-------------------------------
+episode 43000: reaches the goal in 86% of random tests
+	crashed 26 out of 200 tests
+	Time elapsed: 32705.08 seconds
+################################
+loss for episode 44000 = 10.308258056640625
+average loss after episode 44000 = 76.31021118164062
+-------------------------------
+episode 44000: reaches the goal in 90% of random tests
+	crashed 16 out of 200 tests
+	Time elapsed: 33157.50 seconds
+################################
+loss for episode 45000 = 133.09715270996094
+average loss after episode 45000 = 76.06961059570312
+-------------------------------
+episode 45000: reaches the goal in 94% of random tests
+	crashed 11 out of 200 tests
+	Time elapsed: 33616.83 seconds
+################################
+loss for episode 46000 = 25.38599967956543
+average loss after episode 46000 = 75.92170715332031
+-------------------------------
+episode 46000: reaches the goal in 93% of random tests
+	crashed 12 out of 200 tests
+	Time elapsed: 34076.28 seconds
+################################
+loss for episode 47000 = 19.91534996032715
+average loss after episode 47000 = 75.77215576171875
+-------------------------------
+episode 47000: reaches the goal in 90% of random tests
+	crashed 16 out of 200 tests
+	Time elapsed: 34521.91 seconds
+################################
+loss for episode 48000 = 59.5195198059082
+average loss after episode 48000 = 75.53672790527344
+-------------------------------
+episode 48000: reaches the goal in 88% of random tests
+	crashed 21 out of 200 tests
+	Time elapsed: 34996.36 seconds
+################################
+loss for episode 49000 = 119.91145324707031
+average loss after episode 49000 = 75.35262298583984
+-------------------------------
+episode 49000: reaches the goal in 85% of random tests
+	crashed 23 out of 200 tests
+	Time elapsed: 35475.97 seconds
+################################
+loss for episode 50000 = 62.60835647583008
+average loss after episode 50000 = 75.26350402832031
+-------------------------------
+episode 50000: reaches the goal in 94% of random tests
+	crashed 8 out of 200 tests
+	Time elapsed: 35954.13 seconds
