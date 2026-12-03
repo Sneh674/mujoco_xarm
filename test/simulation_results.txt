@@ -1,0 +1,13 @@
+
+=== scene_new_3.xml ===
+
+Pair 1: (4, 3) -> (7, 11) | shortest=13
+Running QNN/DQN
+  Grid: success, moves=15, reward=86
+  Arm: path displayed, completed moves=15, goal reached=True
+Running REINFORCE
+  Grid: success, moves=13, reward=88
+  Arm: path displayed, completed moves=13, goal reached=True
+Running Actor-Critic
+  Grid: success, moves=13, reward=88
+  Arm: viewer closed, completed moves=0, goal reached=False
